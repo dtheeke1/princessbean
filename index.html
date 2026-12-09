@@ -680,14 +680,34 @@ $("#startBtn").onclick=()=>{ac();sfx.sparkle();setTimeout(sfx.cheer,250);confett
 }
 </script>
 <style>
-/* WIDE SCREENS (computers, tablets sideways): keep the phone-shaped storybook in a centered column with a soft castle backdrop. Phones are untouched. */
-@media (min-aspect-ratio:5/8){
- :root{--fw:min(100vw,calc(100dvh*9/16));--fx:calc((100vw - var(--fw))/2)}
- body{background:#f6c9e0}
- body::before{content:"";position:fixed;inset:-40px;z-index:-1;background:url(m/bg.jpg) center/cover no-repeat;filter:blur(22px) saturate(1.1) brightness(.92)}
- #app,#splash{left:var(--fx);right:var(--fx);box-shadow:0 0 0 6px rgba(255,255,255,.75),0 20px 60px rgba(74,35,80,.35)}
- #splash{background-size:cover}
- #toast{right:calc(var(--fx) + 10px)}
+/* COMPUTERS and sideways tablets: full-screen layout on the wide castle meadow (m/bg_wide.jpg). Phones keep the tall layout untouched. */
+@media (min-aspect-ratio:5/4) and (min-width:820px){
+ #splash{background:url(m/logo.png) center 5vh/auto 27vh no-repeat,url(m/bean.png) center 36vh/auto 40vh no-repeat,#ffd9ec url(m/bg_wide.jpg) center/cover no-repeat;padding-bottom:6vh}
+ #home{background:url(m/bg_wide.jpg) center/cover no-repeat}
+ #home .sky{background:linear-gradient(rgba(255,255,255,0) 55%,rgba(255,230,242,.6))}
+ #home .inner{max-width:1100px;padding:2vh 3vw 3vh}
+ #home .logo{width:min(38vw,620px,30vh)}
+ #bean{width:min(22vw,300px,30vh)}
+ .shadow{width:min(16vw,200px)}
+ .bubble{font-size:clamp(20px,1.6vw,26px);max-width:420px}
+ .big3{max-width:min(860px,80vw);gap:clamp(18px,2.4vw,34px)}
+ .bigbtn{font-size:clamp(22px,1.9vw,30px);padding:16px 8px 14px}
+ .bigbtn .ic{width:min(118px,12vh);height:min(118px,12vh)}
+ .wrap{max-width:1240px}
+ .shelf{grid-template-columns:repeat(auto-fit,minmax(220px,260px));justify-content:center;gap:24px}
+ .poster .t{font-size:19px}
+ .pages{grid-template-columns:repeat(auto-fit,minmax(150px,180px));justify-content:center;gap:18px}
+ .ggrid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;max-width:1010px;margin:0 auto}.ggrid .gcard{width:230px}
+ .gcard{font-size:22px;padding:20px 10px 16px}
+ .gcard .gi{width:110px;height:110px}.gcard .gi svg{width:86px;height:86px}
+ h2{font-size:clamp(40px,4vw,56px)}
+}
+/* short wide screens (laptops): keep the home screen from crowding */
+@media (min-aspect-ratio:5/4) and (min-width:820px) and (max-height:760px){
+ #home .logo{width:min(30vw,22vh)}
+ #bean{width:min(18vw,24vh)}
+ .bigbtn .ic{width:10vh;height:10vh}
+ .bigbtn{padding:10px 6px 8px}
 }
 </style>
 </body>
