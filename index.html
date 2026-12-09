@@ -679,5 +679,16 @@ const h=location.hash.slice(1);go(h==="coloring"?"color":(["movies","games"].inc
 $("#startBtn").onclick=()=>{ac();sfx.sparkle();setTimeout(sfx.cheer,250);confetti();$("#splash").classList.add("out");setTimeout(()=>{$("#splash").remove()},700);setTimeout(()=>beanTalk(0),400)};
 }
 </script>
+<style>
+/* WIDE SCREENS (computers, tablets sideways): keep the phone-shaped storybook in a centered column with a soft castle backdrop. Phones are untouched. */
+@media (min-aspect-ratio:5/8){
+ :root{--fw:min(100vw,calc(100dvh*9/16));--fx:calc((100vw - var(--fw))/2)}
+ body{background:#f6c9e0}
+ body::before{content:"";position:fixed;inset:-40px;z-index:-1;background:url(m/bg.jpg) center/cover no-repeat;filter:blur(22px) saturate(1.1) brightness(.92)}
+ #app,#splash{left:var(--fx);right:var(--fx);box-shadow:0 0 0 6px rgba(255,255,255,.75),0 20px 60px rgba(74,35,80,.35)}
+ #splash{background-size:cover}
+ #toast{right:calc(var(--fx) + 10px)}
+}
+</style>
 </body>
 </html>
